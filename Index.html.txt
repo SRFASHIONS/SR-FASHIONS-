@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SR Fashions - Online Dress Materials</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f3f1;
+            color: #333;
+        }
+        .text-brown-500 {
+            color: #8c5b3e;
+        }
+        .bg-brown-500 {
+            background-color: #8c5b3e;
+        }
+        .hover\:bg-brown-600:hover {
+            background-color: #7a4f32;
+        }
+        .modal {
+            display: none;
+        }
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        .whatsapp-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/9847025155?text=Hello,%20I'm%20interested%20in%20your%20dress%20materials%20from%20your%20website." class="whatsapp-button flex items-center justify-center w-14 h-14 bg-green-500 rounded-full shadow-lg hover:bg-green-600 transition-colors duration-300" target="_blank" rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.04 2.02c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.35 4.95L2.01 22l5.06-1.32c1.47.81 3.14 1.25 4.88 1.25 5.46 0 9.91-4.45 9.91-9.91.02-5.46-4.44-9.91-9.9-9.91zm0 18.15c-1.46 0-2.9-.38-4.15-1.1L5.8 19.8l-2.61.68.68-2.61c-.72-1.24-1.1-2.67-1.1-4.14 0-4.52 3.68-8.21 8.21-8.21s8.21 3.68 8.21 8.21c-.01 4.51-3.68 8.2-8.21 8.2z"></path>
+            <path d="M16.51 13.91c-.08-.13-.25-.2-.5-.33-.25-.13-.98-.48-1.13-.53-.15-.05-.25-.03-.35.15-.1.18-.38.48-.46.58-.08.1-.17.11-.31.06-.15-.05-.62-.23-1.17-.72-.43-.38-.72-.85-.81-1-.08-.14-.01-.1-.08-.18-.08-.08-.66-.91-.91-1.23-.25-.33-.2-.28-.35-.29-.15-.01-.32-.01-.5-.01-.18 0-.48.06-.73.32-.25.25-.95.93-.95 2.27s.98 2.63 1.11 2.81c.13.18 1.96 3 4.75 4.14 2.45 1.05 3.19.83 3.76.78.57-.05 1.75-.72 2-1.41.25-.7.25-.99.18-1.13-.08-.14-.25-.22-.5-.35z"></path>
+        </svg>
+    </a>
+
+    <!-- Navigation Bar -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#home" class="flex items-center space-x-2 text-xl font-bold text-brown-500">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-brown-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                    <path d="M2 17l10 5 10-5"></path>
+                    <path d="M2 12l10 5 10-5"></path>
+                </svg>
+                <span>SR Fashions</span>
+            </a>
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#home" class="text-gray-600 hover:text-brown-500 transition duration-300">Home</a>
+                <a href="#upload" class="text-gray-600 hover:text-brown-500 transition duration-300">Upload</a>
+                <a href="#catalog" class="text-gray-600 hover:text-brown-500 transition duration-300">Catalog</a>
+                <a href="#about" class="text-gray-600 hover:text-brown-500 transition duration-300">About Us</a>
+                <a href="#contact" class="text-gray-600 hover:text-brown-500 transition duration-300">Contact</a>
+                <button id="cart-button" class="relative text-gray-600 hover:text-brown-500 transition duration-300 p-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.182 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span id="cart-count" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full">0</span>
+                </button>
+            </div>
+            <!-- Mobile Menu Button -->
+            <div class="flex items-center md:hidden">
+                <button id="cart-button-mobile" class="relative text-gray-600 hover:text-brown-500 transition duration-300 p-2 mr-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.182 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span id="cart-count-mobile" class="absolute top-0 right-0 inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-100 bg-red-600 rounded-full">0</span>
+                </button>
+                <button id="mobile-menu-button" class="p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-brown-500">
+                    <svg class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white shadow-md">
+            <div class="flex flex-col items-center py-4 space-y-4">
+                <a href="#home" class="block w-full text-center py-2 text-gray-600 hover:text-brown-500 transition duration-300">Home</a>
+                <a href="#upload" class="block w-full text-center py-2 text-gray-600 hover:text-brown-500 transition duration-300">Upload</a>
+                <a href="#catalog" class="block w-full text-center py-2 text-gray-600 hover:text-brown-500 transition duration-300">Catalog</a>
+                <a href="#about" class="block w-full text-center py-2 text-gray-600 hover:text-brown-500 transition duration-300">About Us</a>
+                <a href="#contact" class="block w-full text-center py-2 text-gray-600 hover:text-brown-500 transition duration-300">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Shopping Cart Modal -->
+    <div id="cart-modal" class="modal fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="modal-overlay absolute inset-0"></div>
+        <div class="modal-container bg-white w-full md:max-w-md mx-auto rounded-lg shadow-lg z-50 overflow-y-auto transform scale-100 duration-300 ease-out">
+            <div class="modal-content py-4 text-left px-6">
+                <!-- Title & Close Button -->
+                <div class="flex justify-between items-center pb-3">
+                    <p class="text-2xl font-bold text-gray-900">Your Cart</p>
+                    <button id="close-cart-button" class="modal-close cursor-pointer z-50 text-gray-400 hover:text-gray-600">
+                        <svg class="fill-current" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
+                            <path d="M14.53 4.53l-1.06-1.06L9 7.94 4.53 3.47 3.47 4.53 7.94 9l-4.47 4.47 1.06 1.06L9 10.06l4.47 4.47 1.06-1.06L10.06 9z"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Cart Items List -->
+                <div id="cart-items-container" class="my-4 max-h-64 overflow-y-auto">
+                    <!-- Cart items will be injected here by JavaScript -->
+                    <p id="empty-cart-message" class="text-gray-500 text-center">Your cart is empty.</p>
+                </div>
+                
+                <!-- Total & Checkout Button -->
+                <div class="flex justify-between items-center pt-3 border-t border-gray-200">
+                    <div class="text-lg font-bold text-gray-900">Total: <span id="cart-total-price">₹0</span></div>
+                    <button class="bg-brown-500 text-white font-bold py-2 px-4 rounded-full hover:bg-brown-600 transition duration-300">
+                        Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Hero Section -->
+    <section id="home" class="bg-white py-12 sm:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between">
+            <div class="text-center md:text-left md:w-1/2 mb-8 md:mb-0">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight text-gray-900">
+                    <span class="block">Explore the Elegance</span>
+                    <span class="block text-brown-500 mt-2">of Indian Textiles</span>
+                </h1>
+                <p class="mt-4 text-lg text-gray-600 max-w-md mx-auto md:mx-0">
+                    Discover a stunning collection of high-quality dress materials, crafted to bring out your unique style.
+                </p>
+                <a href="#catalog" class="mt-8 inline-block px-8 py-3 bg-brown-500 text-white font-bold rounded-full shadow-lg hover:bg-brown-600 transition duration-300 transform hover:scale-105">
+                    Shop Now
+                </a>
+            </div>
+            <div class="w-full md:w-1/2">
+                <!-- Placeholder Image -->
+                <img src="https://placehold.co/800x600/e8d5c8/4a2c1f?text=Dress+Materials" alt="SR Fashions Hero Image" class="w-full h-auto rounded-lg shadow-xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- Material Upload Section -->
+    <section id="upload" class="py-12 sm:py-24 bg-gray-100">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Showcase Your Material</h2>
+            <p class="mt-4 text-lg text-gray-600 max-w-xl mx-auto">
+                Are you a fabric supplier? Upload your material samples here to be featured in our catalog.
+            </p>
+            <div class="mt-8">
+                <form id="material-upload-form" class="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-lg">
+                    <div class="mb-4">
+                        <label for="material-name" class="block text-gray-700 text-sm font-semibold mb-2 text-left">Material Name</label>
+                        <input type="text" id="material-name" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brown-500" placeholder="e.g., Silk Blend Fabric" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="material-desc" class="block text-gray-700 text-sm font-semibold mb-2 text-left">Description</label>
+                        <textarea id="material-desc" rows="3" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brown-500" placeholder="Describe the material, texture, and pattern." required></textarea>
+                    </div>
+                    <div class="mb-4">
+                        <label for="material-price" class="block text-gray-700 text-sm font-semibold mb-2 text-left">Price (in ₹)</label>
+                        <input type="number" id="material-price" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brown-500" placeholder="e.g., 1200" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="material-image" class="block text-gray-700 text-sm font-semibold mb-2 text-left">Upload Image</label>
+                        <input type="file" id="material-image" accept="image/*" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brown-500" required>
+                    </div>
+                    <button type="submit" class="w-full px-6 py-3 bg-brown-500 text-white font-bold rounded-full shadow-lg hover:bg-brown-600 transition duration-300 transform hover:scale-105">
+                        Submit Material
+                    </button>
+                    <div id="upload-message" class="mt-4 hidden text-green-600 font-semibold"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Materials Catalog Section -->
+    <section id="catalog" class="py-12 sm:py-24 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Our Materials Catalog</h2>
+            <p class="mt-4 text-lg text-gray-600">Handpicked collections for every occasion.</p>
+            
+            <!-- Filtering Controls -->
+            <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4 mt-8">
+                <input type="text" id="filter-name" placeholder="Search by name..." class="w-full sm:w-64 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brown-500">
+                <select id="filter-price" class="w-full sm:w-auto px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-brown-500">
+                    <option value="all">All Prices</option>
+                    <option value="under1000">Under ₹1,000</option>
+                    <option value="1000-2000">₹1,000 - ₹2,000</option>
+                    <option value="over2000">Over ₹2,000</option>
+                </select>
+            </div>
+
+            <div id="materials-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+                <!-- Product Card 1 -->
+                <div class="product-card bg-gray-100 rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105" data-id="1" data-name="Royal Silk Collection" data-price="1500">
+                    <img src="https://placehold.co/600x400/d9b4a4/333?text=Silk+Collection" alt="Silk Dress Material" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">Royal Silk Collection</h3>
+                        <p class="mt-2 text-gray-600 text-sm">Elegant silk materials with intricate patterns.</p>
+                        <span class="mt-3 block text-xl font-bold text-brown-500">₹1,500</span>
+                        <button class="add-to-cart-button mt-4 px-6 py-2 bg-brown-500 text-white rounded-full hover:bg-brown-600 transition duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="product-card bg-gray-100 rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105" data-id="2" data-name="Pure Cotton Prints" data-price="850">
+                    <img src="https://placehold.co/600x400/bfa398/333?text=Cotton+Prints" alt="Cotton Dress Material" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">Pure Cotton Prints</h3>
+                        <p class="mt-2 text-gray-600 text-sm">Lightweight and breathable cotton fabrics.</p>
+                        <span class="mt-3 block text-xl font-bold text-brown-500">₹850</span>
+                        <button class="add-to-cart-button mt-4 px-6 py-2 bg-brown-500 text-white rounded-full hover:bg-brown-600 transition duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="product-card bg-gray-100 rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105" data-id="3" data-name="Embroidered Fabrics" data-price="2200">
+                    <img src="https://placehold.co/600x400/a3928a/333?text=Embroidered+Fabrics" alt="Embroidered Dress Material" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">Embroidered Fabrics</h3>
+                        <p class="mt-2 text-gray-600 text-sm">Detailed embroidery for a festive look.</p>
+                        <span class="mt-3 block text-xl font-bold text-brown-500">₹2,200</span>
+                        <button class="add-to-cart-button mt-4 px-6 py-2 bg-brown-500 text-white rounded-full hover:bg-brown-600 transition duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="product-card bg-gray-100 rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105" data-id="4" data-name="Georgette Collection" data-price="1100">
+                    <img src="https://placehold.co/600x400/94837a/333?text=Georgette" alt="Georgette Dress Material" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">Georgette Collection</h3>
+                        <p class="mt-2 text-gray-600 text-sm">Flowy and elegant georgette materials.</p>
+                        <span class="mt-3 block text-xl font-bold text-brown-500">₹1,100</span>
+                        <button class="add-to-cart-button mt-4 px-6 py-2 bg-brown-500 text-white rounded-full hover:bg-brown-600 transition duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 5 -->
+                <div class="product-card bg-gray-100 rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105" data-id="5" data-name="Chiffon Elegance" data-price="950">
+                    <img src="https://placehold.co/600x400/8c7a72/333?text=Chiffon" alt="Chiffon Dress Material" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">Chiffon Elegance</h3>
+                        <p class="mt-2 text-gray-600 text-sm">Light and airy chiffon for comfortable wear.</p>
+                        <span class="mt-3 block text-xl font-bold text-brown-500">₹950</span>
+                        <button class="add-to-cart-button mt-4 px-6 py-2 bg-brown-500 text-white rounded-full hover:bg-brown-600 transition duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Card 6 -->
+                <div class="product-card bg-gray-100 rounded-xl shadow-lg overflow-hidden transition-transform duration-300 hover:scale-105" data-id="6" data-name="Designer Crepe Fabrics" data-price="1800">
+                    <img src="https://placehold.co/600x400/7a6860/333?text=Crepe+Fabrics" alt="Crepe Dress Material" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-900">Designer Crepe Fabrics</h3>
+                        <p class="mt-2 text-gray-600 text-sm">Smooth and flowing crepe materials.</p>
+                        <span class="mt-3 block text-xl font-bold text-brown-500">₹1,800</span>
+                        <button class="add-to-cart-button mt-4 px-6 py-2 bg-brown-500 text-white rounded-full hover:bg-brown-600 transition duration-300">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-12 sm:py-24 bg-gray-100">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900">About SR Fashions</h2>
+            <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto md:mx-0">
+                At SR Fashions, we believe that every fabric tells a story. Our passion is to provide you with the finest quality dress materials, sourced from the most skilled artisans across India. We offer a curated collection of silk, cotton, georgette, and embroidered fabrics that are perfect for any occasion, whether it's a festive celebration, a formal event, or everyday wear. Our commitment is to quality, authenticity, and style, ensuring you can create beautiful outfits that reflect your personality.
+            </p>
+            <div class="mt-8 flex justify-center md:justify-start">
+                <img src="https://placehold.co/400x300/e8d5c8/4a2c1f?text=Team+Image" alt="SR Fashions Team" class="rounded-lg shadow-lg">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-12 sm:py-24 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Contact Us</h2>
+            <p class="mt-4 text-lg text-gray-600 max-w-xl mx-auto">
+                Have a question or a custom request? Feel free to get in touch with us. You can also reach us directly on WhatsApp for quick inquiries.
+            </p>
+            <div class="mt-8">
+                <form class="max-w-xl mx-auto bg-gray-100 p-8 rounded-xl shadow-lg">
+                    <div class="mb-4">
+                        <label for="name" class="block text-gray-700 text-sm font-semibold mb-2 text-left">Your Name</label>
+                        <input type="text" id="name" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brown-500" placeholder="John Doe">
+                    </div>
+                    <div class="mb-4">
+                        <label for="email" class="block text-gray-700 text-sm font-semibold mb-2 text-left">Email Address</label>
+                        <input type="email" id="email" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brown-500" placeholder="john.doe@example.com">
+                    </div>
+                    <div class="mb-4">
+                        <label for="mobile" class="block text-gray-700 text-sm font-semibold mb-2 text-left">Mobile Number</label>
+                        <input type="tel" id="mobile" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brown-500" placeholder="+91 12345 67890">
+                    </div>
+                    <div class="mb-6">
+                        <label for="message" class="block text-gray-700 text-sm font-semibold mb-2 text-left">Message</label>
+                        <textarea id="message" rows="4" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-brown-500" placeholder="How can we help you?"></textarea>
+                    </div>
+                    <button type="submit" class="w-full px-6 py-3 bg-brown-500 text-white font-bold rounded-full shadow-lg hover:bg-brown-600 transition duration-300 transform hover:scale-105">
+                        Send Message
+                    </button>
+                    <p class="mt-4 text-center text-gray-600 font-semibold">
+                        Or chat with us directly on WhatsApp: <a href="https://wa.me/9847025155" class="text-brown-500 hover:text-brown-600">9847025155</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brown-500 text-white py-6">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 SR Fashions. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu, Shopping Cart & Filtering -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const cartButton = document.getElementById('cart-button');
+            const cartButtonMobile = document.getElementById('cart-button-mobile');
+            const cartModal = document.getElementById('cart-modal');
+            const closeCartButton = document.getElementById('close-cart-button');
+            const cartCountElements = [document.getElementById('cart-count'), document.getElementById('cart-count-mobile')];
+            const cartItemsContainer = document.getElementById('cart-items-container');
+            const emptyCartMessage = document.getElementById('empty-cart-message');
+            const cartTotalPrice = document.getElementById('cart-total-price');
+            const productCards = document.querySelectorAll('.product-card');
+
+            const materialUploadForm = document.getElementById('material-upload-form');
+            const uploadMessage = document.getElementById('upload-message');
+
+            const filterNameInput = document.getElementById('filter-name');
+            const filterPriceSelect = document.getElementById('filter-price');
+            
+            let cart = [];
+
+            // Toggles mobile menu visibility
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Toggles cart modal visibility
+            const toggleCartModal = () => {
+                cartModal.classList.toggle('hidden');
+                updateCartUI();
+            };
+
+            cartButton.addEventListener('click', toggleCartModal);
+            cartButtonMobile.addEventListener('click', toggleCartModal);
+            closeCartButton.addEventListener('click', toggleCartModal);
+
+            // Close modal when clicking outside of it
+            cartModal.addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal-overlay')) {
+                    toggleCartModal();
+                }
+            });
+
+            // Add item to cart logic
+            document.querySelectorAll('.add-to-cart-button').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productCard = e.target.closest('[data-id]');
+                    const productId = productCard.dataset.id;
+                    const productName = productCard.dataset.name;
+                    const productPrice = parseInt(productCard.dataset.price);
+
+                    const existingItem = cart.find(item => item.id === productId);
+
+                    if (existingItem) {
+                        existingItem.quantity++;
+                    } else {
+                        cart.push({
+                            id: productId,
+                            name: productName,
+                            price: productPrice,
+                            quantity: 1
+                        });
+                    }
+
+                    updateCartUI();
+                });
+            });
+
+            // Update cart UI (count, items, total)
+            const updateCartUI = () => {
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCountElements.forEach(element => element.textContent = totalItems);
+
+                cartItemsContainer.innerHTML = '';
+                let total = 0;
+
+                if (cart.length === 0) {
+                    emptyCartMessage.style.display = 'block';
+                } else {
+                    emptyCartMessage.style.display = 'none';
+                    cart.forEach(item => {
+                        const itemElement = document.createElement('div');
+                        itemElement.classList.add('flex', 'justify-between', 'items-center', 'py-2', 'border-b', 'border-gray-100');
+                        itemElement.innerHTML = `
+                            <div>
+                                <h4 class="text-sm font-semibold text-gray-800">${item.name}</h4>
+                                <p class="text-sm text-gray-500">₹${item.price} x ${item.quantity}</p>
+                            </div>
+                            <span class="text-sm font-bold text-gray-900">₹${item.price * item.quantity}</span>
+                        `;
+                        cartItemsContainer.appendChild(itemElement);
+                        total += item.price * item.quantity;
+                    });
+                }
+                cartTotalPrice.textContent = `₹${total}`;
+            };
+
+            // Material upload form submission handler
+            materialUploadForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // In a real application, this would send data to a server.
+                // For this demonstration, we'll simulate a successful upload.
+                uploadMessage.textContent = 'Material uploaded successfully! It will be reviewed shortly.';
+                uploadMessage.classList.remove('hidden');
+                materialUploadForm.reset();
+            });
+
+            // Product Filtering Logic
+            const applyFilters = () => {
+                const nameFilter = filterNameInput.value.toLowerCase();
+                const priceFilter = filterPriceSelect.value;
+
+                productCards.forEach(card => {
+                    const productName = card.dataset.name.toLowerCase();
+                    const productPrice = parseInt(card.dataset.price);
+                    
+                    const nameMatch = productName.includes(nameFilter);
+                    let priceMatch = false;
+
+                    switch (priceFilter) {
+                        case 'all':
+                            priceMatch = true;
+                            break;
+                        case 'under1000':
+                            priceMatch = productPrice < 1000;
+                            break;
+                        case '1000-2000':
+                            priceMatch = productPrice >= 1000 && productPrice <= 2000;
+                            break;
+                        case 'over2000':
+                            priceMatch = productPrice > 2000;
+                            break;
+                    }
+
+                    if (nameMatch && priceMatch) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            };
+
+            filterNameInput.addEventListener('input', applyFilters);
+            filterPriceSelect.addEventListener('change', applyFilters);
+
+            // Initial call to apply filters
+            applyFilters();
+        });
+    </script>
+
+</body>
+</html>
+
